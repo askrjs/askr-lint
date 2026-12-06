@@ -38,3 +38,7 @@ jobs:
 
       - name: Check package
         run: npm run check
+
+      - name: Run project analysis performance gate
+        if: matrix.os == 'ubuntu-latest'
+        run: npm run bench
