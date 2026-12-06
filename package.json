@@ -48,7 +48,7 @@
     "lint": "vp lint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test tests/package-surface.test.js",
-    "test:publint": "publint",
+    "test:publint": "node tests/lint-package.js",
     "pack:check": "npm pack --ignore-scripts --dry-run --json",
     "check": "npm run fmt -- --check && npm run lint && npm run typecheck && npm run build && npm test && npm run test:publint && npm run pack:check",
     "prepack": "npm run build",
