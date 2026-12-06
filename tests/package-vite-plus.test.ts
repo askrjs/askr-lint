@@ -71,9 +71,15 @@ test("plain vp lint reports workspace and source findings in the owning file", a
     expect(lint.stderr).toBe("");
     expect(lint.status).toBe(1);
     const report = JSON.parse(lint.stdout) as {
-      diagnostics: { code: string; filename: string }[];
+      diagnostics: { code?: string; filename: string }[];
     };
-    const actual = report.diagnostics.filter(({ code }) => code.startsWith("askr("));
+    expect(report.diagnostics.filter(({ code }) => !code)).toEqual([]);
+    const actual = report.diagnostics
+      .filter(({ code }) => code?.startsWith("askr("))
+      .map((diagnostic) => ({
+        ...diagnostic,
+        filename: diagnostic.filename.replaceAll("\\", "/"),
+      }));
     expect(actual).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ code: "askr(stable-key)", filename: "view.tsx" }),

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Resolve Windows path aliases consistently when checking protected registries
+  and locating workspace TypeScript configuration.
+
 ## 0.1.0 - 2026-12-06
 
 - Establish the Askr lint plugin package and repository tooling.

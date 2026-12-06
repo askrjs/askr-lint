@@ -239,6 +239,15 @@ describe("explicit protected route registries", () => {
     await expect(findings(root)).rejects.toThrow(/protectedRegistries.*src\/missing.ts/);
   });
 
+  it("should reject a selected registry linked to a file outside the project", async () => {
+    const outside = await fixture("export const reports = createRouteRegistry(() => {});");
+    const root = await fixture("", {
+      protectedRegistries: [{ file: "linked/routes.ts", export: "reports" }],
+    });
+    await fs.symlink(path.join(outside, "src"), path.join(root, "linked"), "junction");
+    await expect(findings(root)).rejects.toThrow(/linked\/routes.ts#reports.*inside the project/);
+  });
+
   it("should validate selected identities even when diagnostics are off", async () => {
     const root = await fixture("export const other = createRouteRegistry(() => {});", {
       protectedRegistries: [identity],

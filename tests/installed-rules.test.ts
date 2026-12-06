@@ -108,10 +108,11 @@ test("packed Vite+ lint checks installed typed clients and selected route regist
       const report = JSON.parse(
         run([binary, "lint", "--deny-warnings", "--format", "json"], root, valid ? 0 : 1),
       ) as {
-        diagnostics: { code: string; filename: string; severity: string }[];
+        diagnostics: { code?: string; filename: string; severity: string }[];
       };
+      expect(report.diagnostics.filter(({ code }) => !code)).toEqual([]);
       const findings = report.diagnostics
-        .filter(({ code }) => code.startsWith("askr("))
+        .filter(({ code }) => code?.startsWith("askr("))
         .map(
           ({ code, filename, severity }) => `${filename.replaceAll("\\", "/")}:${code}:${severity}`,
         )

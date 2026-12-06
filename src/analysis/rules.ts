@@ -3945,7 +3945,7 @@ const frameworkConfigRule: AnalyzeRule = {
       if (!sourceFile.fileName.endsWith(".tsx") || isTestSourcePath(sourceFile.fileName))
         return false;
       const config = ts.findConfigFile(path.dirname(sourceFile.fileName), ts.sys.fileExists);
-      return !config || path.dirname(config) === directory;
+      return !config || path.relative(directory, path.dirname(config)) === "";
     });
     if (!tsx || !hasDependency(context.workspace.manifest, "@askrjs/askr")) return diagnostics;
 

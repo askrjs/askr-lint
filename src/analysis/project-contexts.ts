@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import ts from "typescript";
 import { createWorkspaceAnalysisContext, readAnalyzeConfiguration } from "./project";
 import { validateProtectedRegistries } from "./rules";
 import type { AnalyzeConfiguration } from "./types";
@@ -22,7 +21,7 @@ export function createProjectContexts(
   baseConfiguration: AnalyzeConfiguration,
   overlay?: SourceOverlay,
 ) {
-  const realRoot = fs.realpathSync(project.root);
+  const realRoot = fs.realpathSync.native(project.root);
   const protectedOwners = baseConfiguration.protectedRegistries.map((identity) => {
     const file = path.resolve(project.root, identity.file);
     const owner = [...project.workspaces]
@@ -53,8 +52,9 @@ export function createProjectContexts(
     };
     for (const identity of configuration.protectedRegistries) {
       const file = path.resolve(project.root, identity.file);
-      const real = ts.sys.realpath?.(file);
-      const relative = real && fs.existsSync(file) ? path.relative(realRoot, real) : null;
+      const relative = fs.existsSync(file)
+        ? path.relative(realRoot, fs.realpathSync.native(file))
+        : null;
       if (
         relative === null ||
         relative === ".." ||
