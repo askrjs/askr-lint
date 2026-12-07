@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.1 - 2026-12-07
+
+### Fixed
+
 - Resolve Windows path aliases consistently when checking protected registries
   and locating workspace TypeScript configuration.
 
